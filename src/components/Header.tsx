@@ -9,11 +9,9 @@ export default function Header()
         <a href="/">Danielle Taplin</a>
       </div>
       <nav className="navigation">
-        <a href="/">About Me</a>
+        <a href="/intro-banner">Home</a>
+        <a href="/about">About Me</a>
         <a href="/projects">Projects</a>
-        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-btn">
-          Resume
-        </a>
       </nav>
     </header>
   );

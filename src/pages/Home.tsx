@@ -17,32 +17,33 @@ export default function Home() {
         <div className="star" style={{ top: '60%', left: '90%', width: '2px', height: '2px' }}></div>
       </div>
 
-      {/* --- 1. INTRO BANNER --- */}
-      <div className="intro-banner">
+      {/* --- INTRO BANNER --- */}
+      <div id="home" className="intro-banner">
         <h1>Hey, I'm Danielle</h1>
         <h3>Aspiring Web Developer</h3>
       </div>
 
-      {/* --- 2. STICKY HEADER --- */}
+      {/* --- STICKY HEADER  --- */}
       <header className="site-header">
         <div className="logo">
           <a href="#about">DT</a>
         </div>
         <nav className="navigation">
-          <a href="#about">About Me</a>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
           <a href="#projects">Projects</a>
         </nav>
       </header>
 
-      {/* --- 3. MAIN SCROLLING CONTENT --- */}
+      {/* --- MAIN SCROLLING CONTENT --- */}
       <main className="main-content">
         
         {/* ABOUT ME SECTION */}
         <section id="about" className="page-section">
           <div className="about-header">
-            <h2>About Me</h2>
+            <h2>About</h2>
           </div>
-
+            <p></p>
           <h4>What I hope to do</h4>
           <p>
             After finishing my degree at Bellevue University, I hope to leverage my ten years of customer service experience to transition into a role as an HR Analyst or Data Systems Analyst. I am passionate about combining my technical skills with data analysis to build better workplace systems.
@@ -50,7 +51,7 @@ export default function Home() {
 
           <h4>What I am doing</h4>
           <p>
-            I am currently expanding my web development skills by building this updated portfolio with React and the Bun runtime. When I step away from the keyboard, you can usually find me hanging out with my cats, Anise and Onigiri.
+            I am currently expanding my web development skills by building this updated portfolio with React and the Bun runtime. When I step away from the keyboard, you can usually find me hanging out with my cats, Anise and Onigiri. GAME DEVELOPMENT
           </p>
 
           <h4>My Bucket List</h4>
