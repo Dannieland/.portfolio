@@ -1,3 +1,6 @@
+/* --- GOOGLE FONTS IMPORTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap');
+
 /* --- GLOBAL STYLES & NIGHT SKY BACKGROUND --- */
 :root {
   --bg-color: #090a0f;
@@ -5,7 +8,6 @@
 }
 
 html {
-  /* This enables the smooth glide when you click a navigation link */
   scroll-behavior: smooth;
 }
 
@@ -19,6 +21,10 @@ body {
   color: white;
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
 }
 
 a {
@@ -61,9 +67,10 @@ a {
 }
 
 .intro-banner h1 {
-  font-size: 4rem;
+  font-size: 4.5rem;
   margin: 0;
   color: #ffffff;
+  letter-spacing: -1px;
 }
 
 .intro-banner h3 {
@@ -71,6 +78,8 @@ a {
   color: #a0a0a0;
   font-weight: 400;
   margin-top: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 /* --- STICKY HEADER --- */
@@ -80,29 +89,60 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem 2rem;
-  background: rgba(26, 26, 26, 0.8);
-  backdrop-filter: blur(10px); /* Gives the header a nice glass effect */
-  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  padding: 1.25rem 3rem;
+  background: rgba(15, 17, 26, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   z-index: 1000;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-family: 'Space Grotesk', sans-serif;
 }
 
 .site-header .logo a {
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.95);
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
 }
 
 .navigation {
   display: flex;
-  gap: 1.5rem;
+  gap: 2.5rem;
   align-items: center;
 }
 
-.navigation a:hover {
-  color: #646cff;
+.navigation a {
+  position: relative;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 1px;
+  padding: 0.5rem 0;
   transition: color 0.3s ease;
+}
+
+/* Matching the nav underline glow to the section titles */
+.navigation a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -2px;
+  left: 0;
+  background-color: #747bff;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 12px #646cff, 0 0 25px #ffffff; /* Bright neon glow */
+  border-radius: 4px;
+}
+
+.navigation a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+.navigation a:hover::after {
+  width: 100%;
 }
 
 /* --- MAIN CONTENT & LAYOUT --- */
@@ -115,7 +155,6 @@ a {
   box-sizing: border-box;
 }
 
-/* Gives each section enough room to breathe when scrolling */
 .page-section {
   padding-top: 6rem;
   margin-bottom: 4rem;
@@ -123,82 +162,250 @@ a {
 }
 
 .about-header {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  margin-bottom: 1rem;
-}
-
-.main-content h2 {
-  font-size: 2.5rem;
   margin-bottom: 2rem;
 }
 
-.main-content h4 {
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
+/* =========================================
+   SECTION TITLES 
+   (Static glowing line underneath, aligned to the LEFT edge)
+   ========================================= */
+.main-content h2,
+.project-category-title {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 2rem;
+  padding-bottom: 0.6rem;
+  letter-spacing: -0.5px;
+}
+
+.main-content h2 {
+  font-size: 3rem;
+}
+
+.project-category-title {
+  font-size: 2rem;
   color: rgba(255, 255, 255, 0.95);
-  font-size: 1.2rem;
+  display: block;
+  width: fit-content;
+}
+
+/* The static glowing line */
+.main-content h2::after,
+.project-category-title::after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 4px;
+  bottom: 0;
+  left: 0;
+  background-color: #747bff;
+  box-shadow: 0 0 12px #646cff, 0 0 25px #ffffff; /* Bright neon glow */
+  border-radius: 4px;
 }
 
 .main-content p {
-  line-height: 1.6;
+  line-height: 1.7;
   color: #cccccc;
+  font-size: 1.05rem;
 }
 
-/* --- COMPONENTS (CARDS & LISTS) --- */
-.bucket-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
+.content-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
-.grid-item {
-  background-color: #2f2f2f;
-  padding: 1rem;
-  text-align: center;
-  border-radius: 6px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-}
-
-.flex {
+/* --- TECH STACK GRID --- */
+.tech-stack {
   display: flex;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  margin-top: 2rem;
 }
 
-/* Stacks the cards on smaller screens */
+.tech-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: default;
+}
+
+.tech-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(100, 120, 255, 0.15);
+  border-color: rgba(140, 160, 255, 0.3);
+}
+
+.tech-icon {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 0 6px rgba(150, 170, 255, 0.2));
+  transition: filter 0.3s ease;
+}
+
+.tech-item:hover .tech-icon {
+  filter: drop-shadow(0 0 12px rgba(150, 170, 255, 0.5));
+}
+
+.tech-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+}
+
+/* =========================================
+   CINEMATIC GLASSMORPHISM PROJECTS LAYOUT
+   ========================================= */
+
+.cinematic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  margin-top: 2rem;
+}
+
+.cinematic-card {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.4s ease;
+}
+
+.cinematic-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Image acts as the full background of the card */
+.cinematic-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.cinematic-card:hover .cinematic-image {
+  transform: scale(1.05); /* Slow zoom on hover */
+}
+
+/* Dark gradient so the glass box always pops */
+.cinematic-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 70%;
+  background: linear-gradient(to top, rgba(9, 10, 15, 0.9) 0%, rgba(9, 10, 15, 0) 100%);
+  pointer-events: none;
+}
+
+/* The sleek glass box sitting on top of the image */
+.cinematic-glass-box {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  max-width: 60%;
+  background: rgba(20, 22, 33, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.cinematic-glass-box h4 {
+  font-size: 2rem;
+  margin: 0 0 0.8rem 0;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.cinematic-glass-box p {
+  font-size: 1rem !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  line-height: 1.6 !important;
+  margin-bottom: 1.5rem !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Buttons sitting directly on the image/glass box */
+.cinematic-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  text-align: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: #646cff;
+  color: white;
+  border: none;
+  box-shadow: 0 4px 12px rgba(100, 108, 255, 0.3);
+}
+
+.btn-primary:hover {
+  background-color: #747bff;
+  box-shadow: 0 6px 16px rgba(100, 108, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: white;
+}
+
+/* Responsive adjustments */
 @media (max-width: 768px) {
-  .flex {
+  .cinematic-glass-box {
+    max-width: calc(100% - 4rem);
+    bottom: 1.5rem;
+    left: 1.5rem;
+    padding: 1.5rem;
+  }
+  
+  .cinematic-glass-box h4 {
+    font-size: 1.6rem;
+  }
+  
+  .cinematic-buttons {
     flex-direction: column;
   }
-}
-
-.card {
-  background-color: #2f2f2f;
-  border-radius: 8px;
-  padding: 1.5rem;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-  flex: 1;
-}
-
-.card-title {
-  font-size: 1.1rem;
-  font-weight: bold;
-  margin-bottom: 1rem;
-  color: rgba(255, 255, 255, 0.95);
-}
-
-.project-card {
-  margin-top: 1.5rem;
-}
-
-.project-link {
-  color: #646cff;
-  font-weight: bold;
-}
-
-.project-link:hover {
-  text-decoration: underline;
 }
