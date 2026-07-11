@@ -156,7 +156,7 @@ a {
 }
 
 .page-section {
-  padding-top: 6rem;
+  padding-top: 12rem;
   margin-bottom: 4rem;
   min-height: 80vh;
 }
@@ -408,4 +408,57 @@ a {
   .cinematic-buttons {
     flex-direction: column;
   }
+}
+/* --- FOOTER --- */
+.site-footer {
+  margin-top: 5rem;
+  background: rgba(15, 17, 26, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'Inter', sans-serif;
+}
+.footer-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem .65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.footer-copy {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.5px;
+}
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+/* Social buttons styled like the site's btn-secondary */
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+.social-btn:hover {
+  color: #ffffff;
+  background: rgba(116, 123, 255, 0.15);
+  border-color: #747bff;
+  box-shadow: 0 0 14px rgba(100, 108, 255, 0.35);
+  transform: translateY(-2px);
 }

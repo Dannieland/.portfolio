@@ -10,7 +10,7 @@ export default function Header()
       </div>
       <nav className="navigation">
         <a href="/intro-banner">Home</a>
-        <a href="/about">About Me</a>
+        <a href="/about">About</a>
         <a href="/projects">Projects</a>
       </nav>
     </header>
